@@ -1,0 +1,64 @@
+name: CI
+
+# Self-contained PR gate. This repo is on a PERSONAL GitHub account, so it deliberately does NOT
+# call the shared Centaurian-AI/org-config reusable workflow: that repo is private, and GitHub only
+# permits a private repository's reusable workflow to be called from repos inside the same
+# organisation. A cckelly/* repo calling it fails.
+#
+# Consequently there is also no @centaurian-ai package scope, no registry-url/scope on setup-node,
+# no NODE_AUTH_TOKEN, and no PACKAGES_READ_TOKEN secret — none of that exists here and this project
+# consumes no private packages.
+#
+# Only the two language-agnostic gates run today, because there is no application code yet. Phase 0
+# (see docs/fable-prompt.md) must add a single `checks` job — Node 22, pnpm 11, one `pnpm install`,
+# then `pnpm run check` — rather than the five parallel jobs the org gate uses. At personal scale
+# five separate installs are waste, and on a private repo they burn the free Actions minutes.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6.1.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            chore
+            docs
+            refactor
+            perf
+            test
+            build
+            ci
+            style
+            revert
+          subjectPattern: ^(?![A-Z]).+[^.]$
+          subjectPatternError: 'the description "{subject}" must start with a lowercase letter and not end with a period'
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history so we can scan only the PR's commits
+      - name: gitleaks (open-source CLI — gitleaks-action needs a paid licence for orgs)
+        run: |
+          set -euo pipefail
+          ver=8.30.1
+          url="https://github.com/gitleaks/gitleaks/releases/download/v${ver}/gitleaks_${ver}_linux_x64.tar.gz"
+          # Download to a file and check it BEFORE untarring. Piping curl straight into tar makes a
+          # transient CDN failure look like a secret leak: the error page goes into tar and the job
+          # fails with "gzip: stdin: not in gzip format" under a red gitleaks check.
+          curl -sSL --fail-with-body --retry 3 --retry-all-errors -o gitleaks.tar.gz "$url"
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact -v --log-opts="origin/${{ github.base_ref }}..HEAD"

@@ -1,0 +1,157 @@
+# ---- OS files ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ---- Editors & IDEs ----
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+Session.vim
+.netrwhist
+tags
+.nvim.lua
+.exrc
+.vimrc.local
+
+# ---- Secrets & local config ----
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.cert
+secrets.json
+credentials.json
+signing_keys.json
+appsettings.Development.json
+appsettings.Local.json
+
+# ---- Logs ----
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- JavaScript / TypeScript / Node ----
+node_modules/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.cache/
+.parcel-cache/
+.turbo/
+.vercel/
+.netlify/
+coverage/
+*.tsbuildinfo
+.pnp.*
+.yarn/cache
+.yarn/install-state.gz
+.npm/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+venv/
+.venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ---- C# / .NET ----
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.pdb
+*.dll
+*.exe
+*.cache
+*.vspscc
+*.vssscc
+*.psess
+*.vsp
+*.vspx
+*.sap
+project.lock.json
+project.fragment.lock.json
+artifacts/
+PublishScripts/
+*.nupkg
+*.snupkg
+.nuget/
+**/packages/*
+!**/packages/build/
+*.tlog
+*.lastbuildstate
+TestResult.xml
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# ---- AI coding assistants ----
+# Commit shared config (settings.json, commands/, agents/) so the team gets it.
+# Ignore only the per-user local overrides.
+.claude/settings.local.json
+.opencode/settings.local.json
+.opencode/*.local.json
+
+# ---- Misc build artifacts ----
+*.tmp
+*.bak
+*.orig
+tmp/
+temp/
+
+# ---- Cloudflare Workers ----
+.wrangler/
+# Wrangler reads .dev.vars and per-environment .dev.vars.<env> files; all of them hold real
+# secrets. Only the committed template is exempt.
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# ---- Supabase ----
+supabase/.temp/
+supabase/.branches/

@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------------------
+# Line endings
+# ---------------------------------------------------------------------------
+# Auto-detect text vs binary; store all text as LF in the repo. eol=lf also
+# forces LF in your working copy on every OS — matches Linux CI/containers and
+# stops CRLF from ever sneaking in. (Drop "eol=lf" if you'd rather Windows
+# checkouts use native CRLF.)
+* text=auto eol=lf
+
+# Explicit LF for files that MUST be LF even if the global rule ever changes.
+*.sh            text eol=lf
+*.bash          text eol=lf
+Dockerfile      text eol=lf
+*.dockerfile    text eol=lf
+
+# Windows-native scripts must stay CRLF.
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+*.ps1           text eol=crlf
+
+# ---------------------------------------------------------------------------
+# Source — explicit "text" + language-aware diff hunk headers
+# ---------------------------------------------------------------------------
+*.ts            text
+*.tsx           text
+*.js            text
+*.jsx           text
+*.mjs           text
+*.cjs           text
+*.json          text
+*.py            text diff=python
+*.cs            text diff=csharp
+*.md            text diff=markdown
+
+# ---------------------------------------------------------------------------
+# Binary — no EOL conversion, no textual diff
+# ---------------------------------------------------------------------------
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.ico           binary
+*.webp          binary
+*.pdf           binary
+*.woff          binary
+*.woff2         binary
+*.ttf           binary
+*.otf           binary
+*.eot           binary
+*.mp4           binary
+*.mov           binary
+*.zip           binary
+*.gz            binary
+*.7z            binary
+*.dll           binary
+*.exe           binary
+*.pdb           binary
+*.so            binary
+*.dylib         binary
+*.pyc           binary
+bun.lockb       binary
+
+# ---------------------------------------------------------------------------
+# Lockfiles — keep them, but hide from language stats and collapse in diffs
+# ---------------------------------------------------------------------------
+package-lock.json   linguist-generated=true -diff
+pnpm-lock.yaml      linguist-generated=true -diff
+yarn.lock           linguist-generated=true -diff
+poetry.lock         linguist-generated=true -diff
